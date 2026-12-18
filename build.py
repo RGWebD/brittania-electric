@@ -288,9 +288,9 @@ def page_services():
     for i,(bg,kick,title,lead,items,ph,plate) in enumerate(FEATURES):
         flip = " flip" if i % 2 else ""
         if ph:
-            pic = f'<div class="pic rv {"r" if i%2 else "l"}"><div class="frame">{img(ph)}</div><span class="plate">{plate}</span></div>'
+            pic = f'<div class="pic rv {"r" if i%2 else "l"}"><div class="frame">{img(ph)}</div></div>'
         else:
-            pic = f'<div class="pic icon rv {"r" if i%2 else "l"}"><div class="frame">{ICONS["pool"]}</div><span class="plate">{plate}</span></div>'
+            pic = f'<div class="pic icon rv {"r" if i%2 else "l"}"><div class="frame">{ICONS["pool"]}</div></div>'
         lis = "".join(f"<li>{x}</li>" for x in items)
         b = btn("Call " + PHONE, TEL, "volt") + (btn("Plan your project", "contact.html#builder", "blue") if bg in ("paper","tint") else btn("Plan your project", "contact.html#builder", "ghost"))
         h += f'''<section class="{bg} feat{flip}"><div class="wrap"><div class="row">{pic}<div class="rv {"l" if i%2 else "r"}">{kicker(kick)}<h2>{title}</h2><p>{lead}</p><ul>{lis}</ul><div class="btns">{b}</div></div></div></div></section>'''
@@ -307,7 +307,7 @@ def page_gallery():
     tiles = "".join(f'<button type="button" class="rv" style="--d:{i*0.08}s" aria-label="Open photo: {html.escape(PHOTOS[n])}">{img(n, sizes="(max-width:520px) 92vw, (max-width:860px) 46vw, 380px").replace("<img ", "<img data-full=\"assets/img/"+n+"-1600.webp\" ")}</button>' for i,n in enumerate(names))
     h += f'''<section class="paper"><div class="wrap"><div class="sec-head center rv">{kicker("On the job")}<h2>Service panels, <span class="acc">done right</span></h2><p>Tap any photo to see it larger.</p></div><div class="gal">{tiles}</div></div></section>'''
     h += f'''<section class="blue feat"><div class="wrap"><div class="row"><div class="rv l">{kicker("Community")}<h2>Helping power the <span class="acc">comeback</span></h2><p>Brittania Electric is proud to be part of the Fort Myers Beach Pier reconstruction project, helping rebuild an iconic part of our community after Hurricane Ian.</p>{btn("See our services", "services.html", "volt")}</div>
-<div class="pic icon rv r"><div class="frame">{ICONS["commercial"]}</div><span class="plate">Fort Myers Beach</span></div></div></div></section>'''
+<div class="pic icon rv r"><div class="frame">{ICONS["commercial"]}</div></div></div></div></section>'''
     h += cta("GALLERY") + "</main>" + footer()
     write("gallery.html", h)
 
@@ -317,12 +317,12 @@ def page_about():
     h = head("about.html","About Brittania Electric | Fort Myers Electricians Since 1992","Brittania Electric is a locally, veteran- and woman-owned electrical contractor based in Fort Myers, serving Southwest Florida since 1992.", ld)
     h += header("about.html")
     h += '<main id="main">' + inner_hero("About us", 'Neighbors you can <span class="acc">count on</span>', "Based in Fort Myers, Brittania Electric has served Southwest Florida since 1992.", panel_prop("home"), "About")
-    h += f'''<section class="paper feat"><div class="wrap"><div class="row"><div class="pic rv l"><div class="frame">{img("meter-pedestal-van")}</div><span class="plate">Est. 1992</span></div>
+    h += f'''<section class="paper feat"><div class="wrap"><div class="row"><div class="pic rv l"><div class="frame">{img("meter-pedestal-van")}</div></div>
 <div class="rv r">{kicker("Our story")}<h2>Honest work, <span class="acc">since 1992</span></h2><p>Brittania Electric isn't just another electrical company. We're your neighbors, your friends, and your go-to electrical experts in Southwest Florida.</p>
 <p>We're not here to push unnecessary upgrades or services. We focus on what you truly need, offering free estimates within 24 hours and backing our work with a 1-year workmanship warranty.</p>
 <ul class="checks"><li>Locally owned</li><li>Veteran-owned</li><li>Woman-owned</li><li>OSHA-certified</li></ul>{btn("See our services", "services.html", "volt")}</div></div></div></section>'''
     h += f'''<section class="dark"><div class="wrap"><div class="sec-head center rv">{kicker("By the numbers")}<h2>Built on <span class="acc">experience</span></h2></div>{stats()}</div></section>'''
-    h += f'''<section class="tint feat flip"><div class="wrap"><div class="row"><div class="pic rv r"><div class="frame">{img("panel-open")}</div><span class="plate">Good to know</span></div>
+    h += f'''<section class="tint feat flip"><div class="wrap"><div class="row"><div class="pic rv r"><div class="frame">{img("panel-open")}</div></div>
 <div class="rv l">{kicker("Details")}<h2>Good to <span class="acc">know</span></h2>
 <ul><li>Florida License #EC13016430</li><li>English and Spanish spoken</li><li>Visa, MasterCard, Discover and American Express accepted</li><li>Serving Lee, Charlotte and Collier counties</li></ul>
 {btn("Contact us", "contact.html", "blue")}</div></div></div></section>'''
@@ -336,7 +336,7 @@ def page_reviews():
     h += header("reviews.html")
     h += '<main id="main">' + inner_hero("Reviews", 'Rated <span class="acc">5.0</span> on Google', "Here's what customers say about working with our team.", panel_prop("light"), "Reviews")
     h += f'''<section class="blue"><div class="wrap"><div class="sec-head rv">{kicker("Google reviews")}<h2>Inspection <span class="acc">passed</span></h2></div><div class="rev-top rv">{rating_badge()}{btn("Leave a review", GMAP, "volt", 'target="_blank" rel="noopener"')}</div>{review_tags()}</div></section>'''
-    h += f'''<section class="paper feat"><div class="wrap"><div class="row"><div class="pic rv l"><div class="frame">{img("meter-panel-wired")}</div><span class="plate">Thank you</span></div>
+    h += f'''<section class="paper feat"><div class="wrap"><div class="row"><div class="pic rv l"><div class="frame">{img("meter-panel-wired")}</div></div>
 <div class="rv r">{kicker("Your feedback")}<h2>Worked with <span class="acc">us?</span></h2><p>We take pride in our electrical work. If we've helped you, we'd be grateful if you shared your thoughts on Google.</p>{btn("Review us on Google", GMAP, "blue", 'target="_blank" rel="noopener"')}</div></div></div></section>'''
     h += cta("REVIEWS") + "</main>" + footer()
     write("reviews.html", h)
@@ -359,7 +359,7 @@ def page_faq():
     h += '<main id="main">' + inner_hero("FAQ", 'Questions? <span class="acc">Answered</span>', "Have an electrical-related question? Here are answers to the ones we hear most.", panel_prop("inspect"), "FAQ")
     items = "".join(f'<details class="rv" style="--d:{i*0.05}s"{" open" if i==0 else ""}><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for i,(q,a) in enumerate(FAQS))
     h += f'''<section class="tint"><div class="wrap"><div class="sec-head center rv">{kicker("Breaker by breaker")}<h2>Common <span class="acc">questions</span></h2></div><div class="faq">{items}</div></div></section>'''
-    h += f'''<section class="dark feat flip"><div class="wrap"><div class="row"><div class="pic rv r"><div class="frame">{img("meter-closeup")}</div><span class="plate">Ask us</span></div>
+    h += f'''<section class="dark feat flip"><div class="wrap"><div class="row"><div class="pic rv r"><div class="frame">{img("meter-closeup")}</div></div>
 <div class="rv l">{kicker("Still wondering?")}<h2>Talk to a <span class="acc">real</span> electrician</h2><p>Call or text {PHONE} and tell us what's going on. We'll schedule a free estimate within 24 hours.</p>{btn("Call " + PHONE, TEL, "volt")}</div></div></div></section>'''
     h += cta("ASK US") + "</main>" + footer()
     write("faq.html", h)
