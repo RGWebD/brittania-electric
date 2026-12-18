@@ -1,0 +1,20 @@
+# Brittania Electric
+
+> Commercial and residential electrical contractor based in Fort Myers, Florida, serving Southwest Florida since 1992. Services include commercial and residential electrical work, generator and power backup, EV charger installation, 24/7 emergency service, and spa, pool and outdoor electrical.
+
+- Phone: (239) 387-1524
+- Alternate phone: (239) 277-1881
+- Email: info@brittaniaelectric.com
+- Address: 1840 Boy Scout Dr # B, Fort Myers, FL 33907
+- Hours: 24/7 emergency availability; office Monday-Thursday 8am-4:30pm, Friday 8am-4pm
+- Florida License #EC13016430
+- Google Business Profile: https://www.google.com/maps?cid=1602433358851821785
+
+## Pages
+- [Home](https://rgwebd.github.io/brittania-electric/)
+- [Services](https://rgwebd.github.io/brittania-electric/services.html)
+- [Gallery](https://rgwebd.github.io/brittania-electric/gallery.html)
+- [About](https://rgwebd.github.io/brittania-electric/about.html)
+- [Reviews](https://rgwebd.github.io/brittania-electric/reviews.html)
+- [FAQ](https://rgwebd.github.io/brittania-electric/faq.html)
+- [Contact](https://rgwebd.github.io/brittania-electric/contact.html)
